@@ -11,9 +11,55 @@
 - **Infrastructure Timing:** No production infrastructure exists yet. Estimates are for planning only; actual costs will depend on Phase 1–7 architecture decisions.
 - **Development vs. Production:** Cost model must be split into development (minimal cost) and production (scaled) scenarios.
 
-## Development Architecture — Minimum Cost (Phase 1–6)
+## Phase 1: Evaluation Foundation — Zero Infrastructure Cost
 
-**Goal:** Lowest-cost development environment for evaluation and testing.
+**Goal:** Establish evaluation framework with deterministic validators running locally.
+
+**Key principle:** Deterministic validators run locally with zero AWS dependencies. Bedrock LLM evaluation is optional and disabled by default.
+
+### Phase 1 Core (Deterministic Evaluation)
+
+| Component | Configuration | Est. Monthly | Rationale |
+|---|---|---|---|
+| **Deterministic validators** | Local Python + Pydantic | $0 | 40 synthetic test cases, no AWS services |
+| **Golden dataset** | 40 JSONL fixtures | $0 | Synthetic data only, no storage required |
+| **Unit tests** | pytest on laptop | $0 | >95% branch coverage, local execution |
+| **Regression testing** | Baseline comparison | $0 | JSON file comparison, no external services |
+| | | **Phase 1 Deterministic** | **$0** |
+
+### Phase 1 Optional: LLM-as-a-Judge (Bedrock, Disabled by Default)
+
+**Bedrock pricing:** $0.80 per 1M input tokens, $4.00 per 1M output tokens (Claude Haiku 4.5)
+
+**Per-case cost (1 classification):**
+- Input tokens: 300 × $0.0000008 = $0.00024
+- Output tokens: 50 × $0.000004 = $0.0002
+- **Per case: $0.00044 ≈ $0.0005**
+
+**Per evaluation run (40 cases):**
+- Total tokens: 14,000 (12,000 input + 2,000 output)
+- Input cost: 12,000 × $0.0000008 = $0.0096
+- Output cost: 2,000 × $0.000004 = $0.008
+- **Per run: $0.0176 ≈ $0.02**
+
+| Scenario | Runs/Week | Weekly Cost | Monthly Cost | Context |
+|---|---|---|---|---|
+| Deterministic only (default) | — | $0.00 | **$0.00** | No LLM evaluation |
+| Light (1 manual test) | 1 | $0.02 | $0.08 | Occasional validation |
+| Standard (CI daily + manual) | 5 | $0.10 | **$0.40** | Typical Phase 1 development |
+| Moderate (heavy experimentation) | 10 | $0.20 | $0.80 | Multiple validator iterations |
+| Intensive (many test variants) | 20 | $0.40 | $1.60 | Scaling up evaluation |
+| Extreme (stress testing) | 50 | $1.00 | $4.00 | Unrealistic; only if heavily iterating |
+
+**Phase 1 assumption:** Default $0.00 (deterministic only); typical optional LLM cost $0.40/month (5 runs/week); range $0.40–1.60/month if more frequent experimentation.
+
+**Configuration:** `USE_LLM_EVALUATION=false` (default); disable Bedrock calls completely.
+
+---
+
+## Development Architecture — Minimum Cost (Phase 2+)
+
+**Goal:** Lowest-cost development environment for backend application and document processing.
 
 | Service | Dev Configuration | Est. Monthly | Rationale |
 |---|---|---|---|
@@ -27,7 +73,7 @@
 | **Bedrock Knowledge Bases** | Sandbox/disabled | $0 | Use mock vector store in dev |
 | **NAT Gateway** | None (not required for dev) | $0 | Public APIs sufficient for dev |
 | **Secrets Manager** | 1 secret, rarely rotated | ~$0.40 | Minimal secrets in dev |
-| | | **Total Dev:** | **~$17–20/month** | — |
+| | | **Total Dev (Phase 2+):** | **~$17–20/month** | — |
 
 **Development Deployment:**
 ```
