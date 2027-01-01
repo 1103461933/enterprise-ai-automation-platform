@@ -1,0 +1,72 @@
+{
+  "baseline_version": "1.0",
+  "dataset_version": "golden_dataset_phase_1a",
+  "evaluator_version": "0.1.0",
+  "evaluation_timestamp": "2026-12-30T23:55:19.322782Z",
+  "commit_hash": null,
+  "metrics": {
+    "total_cases": 0,
+    "passed_cases": 0,
+    "failed_cases": 0,
+    "pass_rate": 0.0,
+    "overall_metrics": {
+      "extraction_correctness": {
+        "name": "extraction_correctness",
+        "positive_class": "extraction_status == success",
+        "negative_class": "extraction_status in [partial, failed]",
+        "prediction_source": "DeterministicEvaluator.evaluate() \u2192 ValidationResult.extraction_status",
+        "ground_truth_source": "GoldenCase.expected.validation.extraction_status",
+        "true_positives": 0,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "status": "INSUFFICIENT_DATA",
+        "reason": "No cases available"
+      },
+      "validation_correctness": {
+        "name": "validation_correctness",
+        "positive_class": "policy_violations.empty AND arithmetic_errors.empty",
+        "negative_class": "policy_violations.present OR arithmetic_errors.present",
+        "prediction_source": "ValidationResult.policy_violations, ValidationResult.arithmetic_errors",
+        "ground_truth_source": "GoldenCase.expected.validation.*",
+        "true_positives": 0,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "status": "INSUFFICIENT_DATA",
+        "reason": "No cases available"
+      },
+      "approval_decision": {
+        "name": "approval_decision",
+        "positive_class": "approval_required == true",
+        "negative_class": "approval_required == false",
+        "prediction_source": "ValidationResult.approval_required",
+        "ground_truth_source": "GoldenCase.expected.approval_decision.requires_approval",
+        "true_positives": 0,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "status": "INSUFFICIENT_DATA",
+        "reason": "No cases available"
+      }
+    },
+    "category_metrics": {}
+  },
+  "limitations": [
+    "Classification correctness: LLM-as-Judge deferred to Phase 1D",
+    "Field extraction accuracy: Agent implementation deferred to Phase 2",
+    "Duplicate detection: 4-case sample; expand to 100+ cases in Phase 2"
+  ]
+}

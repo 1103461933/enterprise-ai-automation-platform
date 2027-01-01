@@ -38,3 +38,7 @@ build/
 reports/
 tmp/
 .DS_Store
+
+# Uploaded documents and local storage
+data/uploads/
+
